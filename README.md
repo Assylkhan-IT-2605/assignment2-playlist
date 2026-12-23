@@ -42,4 +42,4 @@ A song continues to live even if it is removed from every playlist (or never add
 
 ### One bug I met and how I fixed it
 
-
+In the first version of `remove(int index)` I shifted the songs left but forgot to set the last occupied cell to `null`. I fixed it by adding `songs[count - 1] = null;` after decreasing `count`.
