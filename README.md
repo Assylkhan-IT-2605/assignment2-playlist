@@ -24,7 +24,22 @@ java -cp out LabTests
 ```
 
 ## 3. Screenshots of Tests
-![Start](docs/screenshots/LabTests.png)
-![Finish](docs/screenshots/Main2.png)
+![LAbtests](docs/screenshots/LabTests.png)
+![main1](docs/screenshots/Main1.png)
+![main2](docs/screenshots/Main2.png)
+
+## 4. Questions
+
+### Why may getArtist() return the object itself, while getSongs() must return a new array?
+
+Artist is completely immutable (final fields, no setters). Returning the same reference is safe since the caller cannot change the artist’s state.
+
+The internal array of a Playlist is mutable. If we returned the original array, the caller could insert nulls, change the order or break the count invariant. Therefore getSongs() always creates and returns a defensive copy of length count.
+
+### Why is the link between Playlist and Song an aggregation?
+
+A song continues to live even if it is removed from every playlist (or never added to any). The playlist only holds references to songs; it does not control their lifetime. That is the classic meaning of aggregation (shown with a hollow diamond in the UML diagram).
+
+### One bug I met and how I fixed it
 
 
